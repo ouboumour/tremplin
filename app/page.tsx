@@ -170,7 +170,7 @@ export default function HomePage() {
 
             <div className={styles.contactWrap}>
               <ContactForm
-                  backgroundImage="/images/hero.jpg"
+                  backgroundImage="/salon.png"
                   onSubmit={handleContact}
               />
             </div>
