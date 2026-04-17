@@ -1,0 +1,248 @@
+.root {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  background-color: #3a3a3a;
+  background-size: cover;
+  background-position: center;
+  font-family: 'Gill Sans', 'Trebuchet MS', sans-serif;
+  color: #fff;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(30, 20, 10, 0.45);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  padding: 28px 32px 24px;
+}
+
+.title {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin: 0 0 22px;
+  color: #fff;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  margin-bottom: 24px;
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+}
+
+.sectionLabel {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  margin: 0 0 10px;
+  color: #fff;
+}
+
+/* ── Radio ── */
+
+.radioGroup {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.radio {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  cursor: pointer;
+  color: #fff;
+}
+
+.radio input[type='radio'] {
+  display: none;
+}
+
+.radioDot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  display: inline-block;
+  flex-shrink: 0;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.radio input[type='radio']:checked + .radioDot {
+  border-color: #fff;
+  background: #fff;
+  box-shadow: inset 0 0 0 3px rgba(80, 50, 150, 0.7);
+}
+
+/* ── Inputs ── */
+
+.row2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.input {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.88);
+  border: none;
+  border-radius: 20px;
+  padding: 9px 16px;
+  font-size: 13px;
+  color: #333;
+  margin-bottom: 8px;
+  outline: none;
+  transition: background 0.15s;
+}
+
+.input:focus {
+  background: #fff;
+}
+
+.input::placeholder {
+  color: #aaa;
+}
+
+.textarea {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.92);
+  border: none;
+  border-radius: 14px;
+  padding: 12px 16px;
+  font-size: 13px;
+  color: #333;
+  resize: vertical;
+  min-height: 110px;
+  font-family: inherit;
+  outline: none;
+  flex: 1;
+}
+
+.textarea::placeholder {
+  color: #aaa;
+}
+
+/* ── Availabilities ── */
+
+.availSection {
+  margin-top: 4px;
+}
+
+.availControls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.select {
+  background: rgba(255, 255, 255, 0.85);
+  border: none;
+  border-radius: 20px;
+  padding: 8px 14px;
+  font-size: 13px;
+  color: #333;
+  cursor: pointer;
+  outline: none;
+}
+
+.btnAdd {
+  background: #6244b4;
+  color: #fff;
+  border: none;
+  border-radius: 20px;
+  padding: 9px 18px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  cursor: pointer;
+  transition: background 0.15s;
+  white-space: nowrap;
+}
+
+.btnAdd:hover {
+  background: #7a56cc;
+}
+
+.btnSubmit {
+  background: #e8a030;
+  color: #fff;
+  border: none;
+  border-radius: 24px;
+  padding: 10px 40px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  margin-left: auto;
+  transition: background 0.15s;
+  white-space: nowrap;
+}
+
+.btnSubmit:hover {
+  background: #d4901e;
+}
+
+/* ── Tags ── */
+
+.tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.tag {
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 20px;
+  padding: 5px 12px 5px 14px;
+  font-size: 12px;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tagRemove {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  padding: 0;
+  transition: color 0.15s;
+}
+
+.tagRemove:hover {
+  color: #fff;
+}
+
+/* ── Responsive ── */
+
+@media (max-width: 600px) {
+  .columns {
+    grid-template-columns: 1fr;
+  }
+
+  .btnSubmit {
+    margin-left: 0;
+  }
+}

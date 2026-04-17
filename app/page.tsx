@@ -1,65 +1,191 @@
-import Image from "next/image";
+import ContactForm, { ContactFormValues } from '@/components/ContactForm'
+import Image from 'next/image'
+import Link from 'next/link'
+import styles from './page.module.css'
 
-export default function Home() {
+// ── Static data ───────────────────────────────────────────────────────────────
+
+const stats = [
+  { number: '1200+', label: 'Biens vendus' },
+  { number: '26',    label: "Années d'expérience" },
+  { number: '98%',   label: 'Clients satisfaits' },
+  { number: '12',    label: 'Agences en région' },
+]
+
+const listings = [
+  {
+    id: 1,
+    badge: 'Exclusivité',
+    name: 'Appartement Le Marais',
+    location: 'Paris 4e · 142 m²',
+    price: '1 850 000 €',
+    rooms: '4 ch.',
+    extra: '2 sdb',
+    img: '/images/listing-marais.jpg',
+    alt: 'Appartement Le Marais',
+  },
+  {
+    id: 2,
+    badge: 'Nouveau',
+    name: 'Villa avec parc',
+    location: 'Versailles · 380 m²',
+    price: '3 200 000 €',
+    rooms: '6 ch.',
+    extra: '2 500 m² terrain',
+    img: '/images/listing-villa.jpg',
+    alt: 'Villa avec parc à Versailles',
+  },
+  {
+    id: 3,
+    badge: 'Coup de cœur',
+    name: 'Loft Oberkampf',
+    location: 'Paris 11e · 98 m²',
+    price: '980 000 €',
+    rooms: '2 ch.',
+    extra: 'Terrasse',
+    img: '/images/listing-loft.jpg',
+    alt: 'Loft Oberkampf Paris',
+  },
+]
+
+// ── Page ──────────────────────────────────────────────────────────────────────
+
+export default function HomePage() {
+  async function handleContact(values: ContactFormValues) {
+    'use server'
+    // Replace with your actual server action / API call
+    console.log('Contact form submitted:', values)
+  }
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+      <>
+        {/* ── NAV ── */}
+        <nav className={styles.nav}>
+          <Link href="/" className={styles.navLogo}>
+            PIERRE<span>&</span>ASSOCIÉS
+          </Link>
+          <ul className={styles.navLinks}>
+            <li><Link href="/acheter">Acheter</Link></li>
+            <li><Link href="/vendre">Vendre</Link></li>
+            <li><Link href="/estimer">Estimer</Link></li>
+            <li><Link href="#contact">Contact</Link></li>
+          </ul>
+          <Link href="#contact" className={styles.navCta}>
+            Prendre RDV
+          </Link>
+        </nav>
+
+        <main>
+
+          {/* ── HERO ── */}
+          <section className={styles.hero}>
+            <div className={styles.heroBg}>
+              <Image
+                  src="/images/hero.jpg"
+                  alt="Intérieur maison de luxe"
+                  fill
+                  priority
+                  style={{ objectFit: 'cover' }}
+              />
+              <div className={styles.heroOverlay} />
+            </div>
+
+            <div className={styles.heroContent}>
+              <div className={styles.heroTag}>Agence premium · Paris &amp; Île-de-France</div>
+              <h1 className={styles.heroTitle}>
+                L'immobilier d'<em>exception</em><br />au service de vos projets
+              </h1>
+              <p className={styles.heroSub}>
+                Depuis 1998, nous accompagnons acheteurs et vendeurs dans les transactions
+                les plus exigeantes avec une approche personnalisée et confidentielle.
+              </p>
+              <div className={styles.heroActions}>
+                <Link href="#contact" className={styles.btnPrimary}>
+                  Contactez-nous
+                </Link>
+                <Link href="/catalogue" className={styles.btnGhost}>
+                  Voir nos biens →
+                </Link>
+              </div>
+            </div>
+          </section>
+
+          {/* ── STATS BAR ── */}
+          <div className={styles.statsBar}>
+            {stats.map(s => (
+                <div key={s.label} className={styles.statItem}>
+                  <div className={styles.statNumber}>{s.number}</div>
+                  <div className={styles.statLabel}>{s.label}</div>
+                </div>
+            ))}
+          </div>
+
+          {/* ── LISTINGS ── */}
+          <section className={styles.section}>
+            <div className={styles.sectionHeader}>
+              <h2 className={styles.sectionTitle}>
+                Nos biens<br /><em>en vedette</em>
+              </h2>
+              <Link href="/catalogue" className={styles.sectionLink}>
+                Voir tout le catalogue
+              </Link>
+            </div>
+
+            <div className={styles.listingsGrid}>
+              {listings.map(l => (
+                  <article key={l.id} className={styles.listingCard}>
+                    <div className={styles.listingImgWrap}>
+                      <Image
+                          src={l.img}
+                          alt={l.alt}
+                          fill
+                          style={{ objectFit: 'cover' }}
+                      />
+                    </div>
+                    <div className={styles.listingBody}>
+                      <span className={styles.listingBadge}>{l.badge}</span>
+                      <div className={styles.listingName}>{l.name}</div>
+                      <div className={styles.listingLoc}>{l.location}</div>
+                      <div className={styles.listingFooter}>
+                        <div className={styles.listingPrice}>{l.price}</div>
+                        <div className={styles.listingMeta}>
+                          <span>🛏 {l.rooms}</span>
+                          <span>{l.extra}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+              ))}
+            </div>
+          </section>
+
+          {/* ── CONTACT ── */}
+          <section className={styles.contactSection} id="contact">
+            <div className={styles.contactIntro}>
+              <h2 className={styles.sectionTitle}>
+                Parlons de <em>votre projet</em>
+              </h2>
+              <p>Notre équipe vous répond sous 24h, en toute confidentialité.</p>
+            </div>
+
+            <div className={styles.contactWrap}>
+              <ContactForm
+                  backgroundImage="/images/hero.jpg"
+                  onSubmit={handleContact}
+              />
+            </div>
+          </section>
+
+        </main>
+
+        {/* ── FOOTER ── */}
+        <footer className={styles.footer}>
+          <p>
+            © 2025 Pierre &amp; Associés ·{' '}
+            <Link href="/mentions-legales">Mentions légales</Link> ·{' '}
+            <Link href="/confidentialite">Politique de confidentialité</Link>
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
-  );
+        </footer>
+      </>
+  )
 }
